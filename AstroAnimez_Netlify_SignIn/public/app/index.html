@@ -2,172 +2,130 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AstroAnimez – Vedic astrology birth chart</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap">
-<style>
-:root{--bg:#E6EADB;--ink:#1C2A20;--mut:#55634F;--card:#F3F5EA;--line:#AEB99B;--acc:#A9261C;--gold:#B87F0A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131B15;--ink:#E7EBDC;--mut:#9AA892;--card:#1C2720;--line:#35433A;--acc:#EB7466;--gold:#E3B341;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#131B15;--ink:#E7EBDC;--mut:#9AA892;--card:#1C2720;--line:#35433A;--acc:#EB7466;--gold:#E3B341;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
-.w{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
-h1{font:400 clamp(44px,8vw,84px)/1 Gloock,Georgia,serif;margin:0;color:var(--acc)}
-h2{font:400 26px/1.2 Gloock,Georgia,serif;margin:36px 0 12px}
-.sub{color:var(--mut);max-width:48ch;margin:10px 0 28px}
-.hero{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:32px;align-items:start}
-@media(max-width:820px){.hero{grid-template-columns:1fr}}
-form{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:12px}
-label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
-input,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 10px;width:100%}
-.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{cursor:pointer;width:auto}
-button.p{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600;padding:12px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-svg{width:100%;height:auto;max-width:560px;display:block}
-svg text{fill:var(--ink);font-family:Figtree,sans-serif}
-.hint{font-size:13px;color:var(--mut)}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600}
-.sc{overflow-x:auto}
-.cur td{background:var(--card);font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
-.c b{color:var(--acc)}
-.ai{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);padding:16px 20px;border-radius:6px;max-width:75ch}
-.ai h3{font:400 20px Gloock,serif;margin:18px 0 4px}.ai ul{padding-left:20px}
-#out{display:none}
-.err{color:var(--acc)}
-#lang{position:absolute;top:12px;left:12px;z-index:2;padding:.4rem .85rem;border:1px solid var(--line);border-radius:8px;background:#141327;color:#fff;cursor:pointer;font:600 1rem system-ui,sans-serif}
-.w{padding-top:58px}
-html[lang="te"] #ch svg text{font-family:system-ui,sans-serif}
-</style><style>
-:root:root:root{--bg:#06101f;--ink:#F4F1E8;--mut:#A9BCCD;--card:#14304d;--line:#4C86A8;--acc:#FF8A3D;--gold:#F6C453;--tl:#46E0C8;--dk:#020813;color-scheme:dark}
-body{font-family:'Nunito','Noto Sans Symbols','Segoe UI Symbol','Apple Symbols',system-ui,sans-serif;font-weight:400;background:linear-gradient(180deg,#06101f,#0b2038 55%,#050c19);background-attachment:fixed;overflow-x:hidden}
-.w{position:relative;z-index:1}
-svg text{font-family:'Nunito','Noto Sans Symbols','Segoe UI Symbol',sans-serif;font-weight:700}
-h1,h2,.ai h3,.hp h3{font-family:'Cinzel','Noto Serif',Georgia,serif;font-weight:800}
-h1{font-size:clamp(38px,8vw,76px);color:var(--gold);-webkit-text-stroke:2px var(--dk);paint-order:stroke fill;letter-spacing:2px;text-shadow:1px 1px 0 var(--dk),2px 2px 0 var(--dk),3px 3px 0 var(--dk),4px 4px 0 var(--dk),5px 6px 0 var(--dk)}
-h1 .b{color:var(--acc)}
-h2{display:inline-block;background:var(--gold);color:#0a1626;font-size:18px;letter-spacing:1px;padding:6px 18px;border:3px solid var(--dk);border-radius:12px;box-shadow:5px 5px 0 var(--dk);transform:skew(-6deg);margin:40px 0 16px}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}
-.orbs{position:relative;width:210px;height:120px;flex:none}
-.orbs i{position:absolute;border-radius:50%;border:3px solid var(--dk);box-shadow:inset -8px -8px 0 rgba(0,0,0,.28),inset 5px 5px 0 rgba(255,255,255,.35),5px 6px 0 var(--dk);animation:fl 5s ease-in-out infinite}
-.o1{width:84px;height:84px;left:0;top:22px;background:radial-gradient(circle at 30% 30%,#ffe2c7,#ff8a3d 55%,#c2410c)}
-.o2{width:54px;height:54px;left:104px;top:0;background:radial-gradient(circle at 30% 30%,#fff7c2,#f6c453 60%,#d08a00);animation-delay:-2s}
-.o3{width:62px;height:62px;right:0;bottom:0;background:radial-gradient(circle at 30% 30%,#c8fff4,#46e0c8 60%,#0f8f8a);animation-delay:-3.5s}
-.o3::after{content:"";position:absolute;left:-26px;right:-26px;top:24px;height:14px;border:3px solid var(--dk);border-radius:50%;background:rgba(255,255,255,.45);transform:rotate(-18deg)}
-.orbs b{position:absolute;color:var(--gold);font-size:26px;text-shadow:2px 2px 0 var(--dk)}.s1{left:84px;bottom:2px}.s2{right:62px;top:2px;font-size:20px}
-@keyframes fl{50%{transform:translateY(-10px)}}
-@media(max-width:560px){.orbs{display:none}}
-form,.c,.ai,.sc,.hp{background:linear-gradient(160deg,#1a3a5c,#0f2440);border:3px solid var(--dk);border-radius:18px;box-shadow:6px 6px 0 var(--dk),inset 0 4px 0 rgba(255,255,255,.1)}
-.sc{padding:6px 8px}.ai{border-left:3px solid var(--dk);box-shadow:6px 6px 0 var(--dk),inset 8px 0 0 var(--gold)}
-.c b{color:var(--gold)}
-input{background:#07142a;border:3px solid var(--dk);border-radius:10px;color:var(--ink);box-shadow:inset 0 3px 0 rgba(0,0,0,.4)}
-button{border:3px solid var(--dk);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 5px 0 var(--dk);transition:transform .08s,box-shadow .08s}
-button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--dk)}
-button.p{background:linear-gradient(180deg,#FFB878,#FF8A3D 55%,#E8641A);color:#1d1005;font-size:17px}
-.tabs button[aria-pressed=true]{background:var(--gold);color:#0a1626}
-th{color:var(--gold)}th,td{border-bottom:2px solid rgba(76,134,168,.4)}
-.cur>td{background:rgba(246,196,83,.18)}
-#ch{perspective:1200px;background:linear-gradient(160deg,#1a3a5c,#0f2440);border:3px solid var(--dk);border-radius:22px;box-shadow:8px 8px 0 var(--dk),inset 0 4px 0 rgba(255,255,255,.1);padding:16px;max-width:600px}
-#ch svg{transform:rotateX(8deg) rotateY(-8deg);transition:transform .4s;filter:drop-shadow(10px 14px 0 rgba(0,0,0,.35))}
-#ch:hover svg{transform:none}
-svg rect{stroke-width:2.5}
-.hs{cursor:pointer;outline:none}
-.hs:hover .cell{fill:rgba(70,224,200,.14)}
-.hs.sel .cell{fill:rgba(70,224,200,.24);stroke:var(--tl);stroke-width:4}
-.hs:focus-visible .cell{stroke:var(--tl);stroke-width:4}
-.hp{margin-top:18px;padding:16px 18px;max-width:600px;animation:pop .25s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}}
-.hp h3{font-size:19px;margin:0}
-.hp h4{margin:14px 0 4px;color:var(--tl);font:800 13px Nunito,sans-serif;letter-spacing:1px;text-transform:uppercase}
-.hp p{margin:4px 0}.hp ul{margin:4px 0;padding-left:18px}
-.hh{display:flex;gap:12px;align-items:center}
-.hbadge{flex:none;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#0a1626;border:3px solid var(--dk);display:grid;place-items:center;font:800 17px Cinzel,serif;box-shadow:3px 3px 0 var(--dk)}
-button.tg{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:transparent;border:0;box-shadow:none;padding:4px 0;border-radius:6px;font-weight:700}
-button.tg:active{transform:none;box-shadow:none}
-.chev{display:inline-block;color:var(--gold);transition:transform .2s}
-.md.open .chev{transform:rotate(90deg)}
-.md:hover>td{background:rgba(70,224,200,.08)}
-.sub[hidden]{display:none}
-.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-a.btn{display:inline-block;text-decoration:none;border:3px solid var(--dk);border-radius:12px;padding:12px 18px;font-weight:800;font-size:17px;background:linear-gradient(180deg,#a8f0e2,#46E0C8 55%,#1fb7a3);color:#04201c;box-shadow:0 5px 0 var(--dk);transition:transform .08s,box-shadow .08s}
-a.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--dk)}
-a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:#07142a;border:3px solid var(--dk);border-radius:10px;padding:10px;margin-top:8px}
-details{margin-top:12px}summary{cursor:pointer}
-.sub>td{padding:4px 8px 12px}
-table.in{font-size:14px;background:rgba(2,8,19,.4);border-radius:10px}
-table.in th{color:var(--tl)}
-.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.neb{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px)}
-.n1{left:-25vmax;top:-25vmax;background:radial-gradient(circle,#1b7a96,transparent 65%);opacity:.38;animation:dr1 45s ease-in-out infinite alternate}
-.n2{right:-30vmax;bottom:-30vmax;background:radial-gradient(circle,#c4561c,transparent 65%);opacity:.26;animation:dr2 55s ease-in-out infinite alternate}
-@keyframes dr1{to{transform:translate(14vmax,10vmax) scale(1.12)}}
-@keyframes dr2{to{transform:translate(-12vmax,-8vmax) scale(1.1)}}
-.st{position:absolute;inset:0;animation:tw 7s ease-in-out infinite alternate}
-.st1{background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 95px 75px,#cfe9ff,transparent),radial-gradient(1.5px 1.5px at 150px 140px,#ffe7b0,transparent);background-size:200px 200px}
-.st2{background:radial-gradient(1.2px 1.2px at 60px 50px,#fff,transparent),radial-gradient(1.8px 1.8px at 210px 180px,#ffe7b0,transparent),radial-gradient(1px 1px at 130px 250px,#cfe9ff,transparent);background-size:310px 310px;animation-duration:10s;animation-delay:-4s}
-@keyframes tw{from{opacity:.3}to{opacity:1}}
-.wheel{position:absolute;inset:0;display:grid;place-items:center}
-.wheel svg{width:min(105vmin,960px);max-width:none;opacity:.11;animation:spin 220s linear infinite;filter:none;transform:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-.sh{position:absolute;top:10%;left:78%;width:120px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;transform:rotate(-35deg);animation:shoot 16s linear infinite;animation-delay:3s}
-@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}2%{opacity:.85}7%{opacity:0;transform:translate(-320px,224px) rotate(-35deg)}100%{opacity:0;transform:translate(-320px,224px) rotate(-35deg)}}
-@media(prefers-reduced-motion:reduce){.orbs i,.neb,.st,.wheel svg,.sh,.hp{animation:none}#ch svg{transition:none}.chev{transition:none}}
-.site-nav{display:flex;gap:10px;margin:16px 0 24px}
-.site-nav a[aria-current="page"]{border-color:var(--gold);color:var(--gold)}
-#contact{max-width:620px}
-#contact h2{margin-top:0}
-#contact textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%;resize:vertical}
-#contact textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#contact-status{margin:0}
-#contact-status:empty{display:none}
-</style></head><body><button id="lang" type="button" lang="te" aria-pressed="false">తెలుగు</button><div class="bg" aria-hidden="true"><div class="neb n1"></div><div class="neb n2"></div><div class="st st1"></div><div class="st st2"></div><div class="wheel" id="wh"></div><i class="sh"></i></div><div class="w">
-<header class="hd"><h1><span>Astro</span><span class="b">Animez</span></h1><div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><b class="s1">✦</b><b class="s2">✧</b></div></header>
-<nav class="site-nav" aria-label="Site navigation">
-<a class="btn" id="chart-link" href="#chart">Birth chart</a>
-<a class="btn" id="contact-link" href="#contact">Contact</a>
-<button type="button" class="btn" id="sign-out">Sign out</button>
-</nav>
-<p class="hint" id="session-status" role="status" hidden></p>
-<main id="chart-page">
-<p class="sub">Enter your birth details and AstroAnimez draws your South Indian style Rāśi chart, Navāṁśa and Vimśottarī Daśā, then writes your reading. Vedic astrology, anime style.</p>
-<div class="hero">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<header><div class="bar">
+<a href="#home" class="brand"><span aria-hidden="true">✧</span> AstroAnimez</a>
+<button id="lang" type="button" lang="te" aria-pressed="false">తెలుగు</button>
+<button id="menu" aria-expanded="false" aria-controls="primary">☰ Menu</button>
+</div>
+<nav id="primary" aria-label="Site navigation"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Home</a>
+<a href="#chart"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3ZM9 3v18m6-18v18M3 9h18M3 15h18"/></svg>Birth chart</a>
+<a href="#daily"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16m-12 5h3m3 0h2"/></svg>Daily Panchang</a>
+<a href="#horoscope"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 12A9 9 0 0 1 12 2Zm6 0v6m-3-3h6"/></svg>Daily horoscope</a>
+<a href="#matching"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 8 0 12 7c4-7 15-3 9 5Z"/></svg>Kundali matching</a>
+<a href="#patterns"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"/></svg>Yogas and doshas</a>
+<a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM2 5l10 8L22 5"/></svg>Contact</a>
+<button id="sign-out">Sign out</button></nav>
+<p id="session-status" role="status" hidden></p></header>
+<datalist id="cl"></datalist>
+<main>
+<section id="home" hidden>
+<div class="intro">
+<div><small>Vedic astrology</small>
+<h1>Discover your birth chart</h1>
+<p>Start with your birth date, time and place. Use one chart for your readings, daily horoscope and Kundali matching.</p>
+<a class="btn" href="#chart" id="start">Create my chart</a></div>
+<div id="wh" aria-hidden="true"></div></div>
+<h2>Explore AstroAnimez</h2>
+<div class="choices"><a href="#daily"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16m-12 5h3m3 0h2"/></svg><strong>Daily Panchang</strong><span>Check sunrise, tithi and nakshatra for any date.</span></a>
+<a href="#horoscope"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 12A9 9 0 0 1 12 2Zm6 0v6m-3-3h6"/></svg><strong>Daily horoscope</strong><span>See how today’s Sun and Moon relate to your chart.</span></a>
+<a href="#matching"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 8 0 12 7c4-7 15-3 9 5Z"/></svg><strong>Kundali matching</strong><span>Compare two birth charts across eight factors.</span></a>
+<a href="#patterns"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"/></svg><strong>Yogas and doshas</strong><span>Explore planetary combinations in your chart.</span></a></div>
+</section>
+<section id="chart" hidden><h1>Birth chart</h1>
+<p>Enter the local time and place of birth. Choose a city from the list to fill in its coordinates.</p>
 <form id="f">
 <label>Name (optional)<input id="nm" autocomplete="name"></label>
 <div class="r2"><label>Date of birth<input type="date" id="dt" required></label><label>Time of birth<input type="time" id="tm" required></label></div>
 <label>Place of birth<input id="pl" list="cl" placeholder="Start typing a city" autocomplete="off" required></label>
-<datalist id="cl"></datalist>
+
 <div class="r3"><label>Latitude<input id="la" type="number" step="any" required></label><label>Longitude<input id="lo" type="number" step="any" required></label><label>UTC offset<input id="tz" type="number" step="any" required></label></div>
 <p class="hint" id="ph">Pick a listed city to fill coordinates, or type latitude, longitude (east positive) and UTC offset yourself. Adjust the offset if daylight saving applied at birth.</p>
 <button class="p" type="submit">Generate my chart</button>
 <div id="er" class="err" role="alert"></div>
 </form>
-<div><div class="tabs"><button type="button" id="b1" aria-pressed="true">Rāśi (D1)</button><button type="button" id="b9" aria-pressed="false">Navāṁśa (D9)</button></div><div id="ch"></div><p class="hint" id="chh">Tap any house in the chart to see its meaning and its rāśi details.</p><div id="hp" class="hp" hidden aria-live="polite"></div></div>
-</div>
+</section>
+<section id="report" hidden>
+<h1>Your birth chart</h1>
+<nav class="report-tabs" aria-label="Chart sections">
+<a href="#report">Overview</a><a href="#planets">Graha positions</a><a href="#periods">Vimśottarī Daśā</a><a href="#saturn">Shani Sade Sati</a><a href="#reading">Chart reading</a><a href="#ai">AI dashboard</a>
+</nav>
 <div id="out">
-<h2>Birth details</h2><div class="cards" id="pn"></div>
-<h2>Graha positions (sidereal, Lahiri)</h2><div class="sc"><table id="tb"></table></div>
-<h2>Vimśottarī Daśā</h2><p class="hint">Tap a Mahādaśā to open its Antardaśās.</p><div class="sc"><table id="ds"></table></div><p class="hint" id="ad"></p>
-<h2>Shani Sade Sati</h2>
+<div data-panel="report" class="summary"><div><div class="tabs"><button type="button" id="b1" aria-pressed="true">Rāśi (D1)</button><button type="button" id="b9" aria-pressed="false">Navāṁśa (D9)</button></div><div id="ch"></div><p class="hint" id="chh">Tap any house in the chart to see its meaning and its rāśi details.</p><div id="hp" class="hp" hidden aria-live="polite"></div></div><div><h2>Birth details</h2><div class="cards" id="pn"></div></div></div>
+<div data-panel="planets"><h2>Graha positions (sidereal, Lahiri)</h2><div class="sc"><table id="tb"></table></div>
+</div>
+<div data-panel="periods"><h2>Vimśottarī Daśā</h2><p class="hint">Tap a Mahādaśā to open its Antardaśās.</p><div class="sc"><table id="ds"></table></div><p class="hint" id="ad"></p>
+</div>
+<div data-panel="saturn"><h2>Shani Sade Sati</h2>
 <p class="hint">Approximate Saturn transit dates in UTC, from birth to age 100. Retrograde returns appear as separate rows.</p>
 <p class="hint" id="sade-moon"></p>
 <div class="sc"><table id="sade-sati"></table></div>
-<h2>Yogas and doshas</h2><div class="cards" id="yg"></div>
-<h2>Chart reading</h2><div class="cards" id="rd"></div>
-<h2>Basic AI reading</h2>
-<p class="hint">Get a short overview based on your calculated chart.</p>
+</div>
+<div data-panel="reading"><h2>Chart reading</h2><div class="cards" id="rd"></div>
+</div>
+<div data-panel="ai"><h2>AI dashboard</h2>
+<p class="hint">Get a reading and scores out of 10 for career, marriage, wealth, education, family and personal growth.</p>
 <button class="p" id="aib" type="button">Get AI reading</button>
 <p class="hint" id="ai-status" role="status"></p>
-<div class="ai" id="air" hidden aria-live="polite" style="white-space:pre-line"></div>
+<div class="ai" id="air" hidden aria-live="polite"></div>
 <p>For a deeper reading and personalised remedies, contact AstroAnimez.</p>
 <a class="btn" href="#contact">Contact us</a>
-<p class="hint" style="margin-top:28px">Positions use a compact low-precision ephemeris (typically within a few arc-minutes for planets, up to about 0.3° for the Moon), mean lunar node and whole-sign houses. Readings are traditional interpretations for reflection, not predictions or professional advice.</p>
 </div>
-</main>
-<main id="contact" hidden>
-<h2 id="contact-title" tabindex="-1">Contact AstroAnimez</h2>
+</div>
+<a href="#chart" class="edit">Edit birth details</a>
+<p class="hint" style="margin-top:28px">Positions use a compact low-precision ephemeris (typically within a few arc-minutes for planets, up to about 0.3° for the Moon), mean lunar node and whole-sign houses. Readings are traditional interpretations for reflection, not predictions or professional advice.</p>
+</section>
+<section id="daily" hidden><h1>Daily Panchang</h1>
+<form id="day-form">
+<div class="r2"><label>Date<input id="day-date" type="date" min="1800-01-01" max="2200-12-31" required></label>
+<button type="button" id="today">Today</button></div>
+<label>Location<input id="day-pl" list="cl" placeholder="Start typing a city" autocomplete="off" value="Hyderabad" required></label>
+<div class="r3"><label>Latitude<input type="number" id="day-la" step="any" required></label><label>Longitude<input type="number" id="day-lo" step="any" required></label><label>UTC offset<input type="number" id="day-tz" step="any" required></label></div>
+<p class="hint">Adjust the UTC offset for daylight saving if needed.</p>
+</form>
+<p class="hint">Approximate values at local sunrise. Times use the selected UTC offset.</p>
+<div id="almanac" aria-live="polite"></div>
+
+</section>
+<section id="horoscope" hidden><h1>Daily horoscope</h1>
+<p id="day-summary"></p><a href="#daily">Change date or location</a>
+<div id="forecast" aria-live="polite"></div></section>
+<section id="matching" hidden><h1>Kundali matching</h1>
+
+<form id="pair" hidden>
+<label>Your chart<select id="role"><option value="bride">Bride</option><option value="groom">Groom</option></select></label>
+<b>Partner’s birth details</b>
+<div class="r2"><label>Date of birth<input id="other-date" type="date" required></label><label>Time of birth<input id="other-time" type="time" required></label></div>
+<label>Place of birth<input id="other-pl" list="cl" placeholder="Start typing a city" autocomplete="off"  required></label>
+<div class="r3"><label>Latitude<input type="number" id="other-la" step="any" required></label><label>Longitude<input type="number" id="other-lo" step="any" required></label><label>UTC offset<input type="number" id="other-tz" step="any" required></label></div>
+<p class="hint">Adjust the UTC offset for daylight saving if needed.</p>
+<button class="p">Compare charts</button>
+<p class="hint">Traditional Moon-based score without exceptions. Use it for reflection alongside your own judgment.</p>
+</form>
+<div id="match-result" aria-live="polite"></div>
+</section>
+<section id="patterns" hidden><h1>Yogas and doshas</h1>
+<div class="cards" id="yg"></div>
+</section>
+
+<section id="contact" hidden><h1>Contact AstroAnimez</h1>
+<aside class="insta-panel" aria-labelledby="insta-title">
+  <div>
+    <div class="insta-label">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="2" width="20" height="20" rx="6"/>
+        <circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1.3" fill="currentColor" stroke="none"/>
+      </svg>
+      Instagram
+    </div>
+    <h2 id="insta-title">@astroanimez</h2>
+    <p>Scan the QR code with your camera or tap below to follow us on Instagram.</p>
+    <a class="btn" href="https://www.instagram.com/astroanimez/" target="_blank" rel="noopener noreferrer">Follow on Instagram ↗</a>
+  </div>
+  <img src="instagram-qr.png" width="164" height="164" alt="Instagram QR code for @astroanimez">
+</aside>
+<h2>Send a message</h2>
 <form id="contact-form" name="contact" method="POST" data-netlify="true">
 <input type="hidden" name="form-name" value="contact">
 <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
@@ -176,13 +134,14 @@ table.in th{color:var(--tl)}
 <button class="p" type="submit">Send message</button>
 <p class="hint" id="contact-status" role="status"></p>
 </form>
+</section>
+<section id="setup" hidden><h1></h1><p>First, create your birth chart. We’ll bring you back here when it’s ready.</p><a class="btn" id="setup-link" href="#chart">Create my chart</a></section>
 </main>
-</div>
+<footer><a href="https://www.instagram.com/astroanimez/" target="_blank" rel="noopener noreferrer">Instagram · @astroanimez ↗</a></footer>
 <script>
 const R=Math.PI/180,nm=x=>((x%360)+360)%360,$=i=>document.getElementById(i);
 const CITY="Hyderabad,17.385,78.4867,5.5;Mumbai,19.076,72.8777,5.5;Delhi,28.6139,77.209,5.5;Bengaluru,12.9716,77.5946,5.5;Chennai,13.0827,80.2707,5.5;Kolkata,22.5726,88.3639,5.5;Pune,18.5204,73.8567,5.5;Ahmedabad,23.0225,72.5714,5.5;Jaipur,26.9124,75.7873,5.5;Lucknow,26.8467,80.9462,5.5;Visakhapatnam,17.6868,83.2185,5.5;Vijayawada,16.5062,80.648,5.5;Warangal,17.9689,79.5941,5.5;Tirupati,13.6288,79.4192,5.5;Coimbatore,11.0168,76.9558,5.5;Madurai,9.9252,78.1198,5.5;Kochi,9.9312,76.2673,5.5;Thiruvananthapuram,8.5241,76.9366,5.5;Mysuru,12.2958,76.6394,5.5;Nagpur,21.1458,79.0882,5.5;Bhopal,23.2599,77.4126,5.5;Patna,25.5941,85.1376,5.5;Varanasi,25.3176,82.9739,5.5;Chandigarh,30.7333,76.7794,5.5;Bhubaneswar,20.2961,85.8245,5.5;Guwahati,26.1445,91.7362,5.5;Surat,21.1702,72.8311,5.5;Indore,22.7196,75.8577,5.5;Kathmandu,27.7172,85.324,5.75;Colombo,6.9271,79.8612,5.5;Dhaka,23.8103,90.4125,6;Karachi,24.8607,67.0011,5;London,51.5074,-0.1278,0;New York,40.7128,-74.006,-5;San Francisco,37.7749,-122.4194,-8;Dubai,25.2048,55.2708,4;Singapore,1.3521,103.8198,8;Sydney,-33.8688,151.2093,10;Toronto,43.6532,-79.3832,-5".split(";").map(s=>{const a=s.split(",");return{n:a[0],la:+a[1],lo:+a[2],tz:+a[3]}});
 $("cl").innerHTML=CITY.map(c=>`<option value="${c.n}">`).join("");
-$("pl").addEventListener("input",e=>{const c=CITY.find(c=>c.n.toLowerCase()==e.target.value.trim().toLowerCase());if(c){$("la").value=c.la;$("lo").value=c.lo;$("tz").value=c.tz}});
 const ZS=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"].map(s=>s+"\uFE0E"),SG=["Mesha","Vrishabha","Mithuna","Karka","Simha","Kanya","Tula","Vrischika","Dhanu","Makara","Kumbha","Meena"].map((n,i)=>ZS[i]+" "+n),SS=["Ari","Tau","Gem","Can","Leo","Vir","Lib","Sco","Sag","Cap","Aqu","Pis"];
 const PK=["Su","Mo","Ma","Me","Ju","Ve","Sa","Ra","Ke"],PS={Su:"☉",Mo:"☽",Ma:"♂",Me:"☿",Ju:"♃",Ve:"♀",Sa:"♄",Ra:"☊",Ke:"☋"},PLN={Su:"Sun",Mo:"Moon",Ma:"Mars",Me:"Mercury",Ju:"Jupiter",Ve:"Venus",Sa:"Saturn",Ra:"Rahu",Ke:"Ketu"},PN=Object.fromEntries(Object.entries(PLN).map(([k,n])=>[k,PS[k]+"\uFE0E "+n]));
 const SIGL=["Ma","Ve","Me","Mo","Su","Me","Ve","Ma","Ju","Sa","Sa","Ju"];
@@ -280,9 +239,9 @@ function renderSadeSati(chart) {
     (rows.join("") || '<tr><td colspan="5">No Sade Sati periods in this window.</td></tr>') + '</tbody>';
 }
 function anta(x){let t=x.a,st=DL.indexOf(x.k);const o=[];for(let j=0;j<9;j++){const k=(st+j)%9,e=t+x.y*DY[k]/120*YRM;o.push({k:DL[k],a:t,b:e});t=e}return o}
-function dasha(c){const m=c.g.Mo.l,nk=Math.floor(m/(40/3)),fr=(m%(40/3))/(40/3),YR=365.25*864e5;
+function dasha(c,now=Date.now()){const m=c.g.Mo.l,nk=Math.floor(m/(40/3)),fr=(m%(40/3))/(40/3),YR=365.25*864e5;
 let i=nk%9,t=c.ms-fr*DY[i]*YR;const L=[];for(let j=0;j<9;j++){const k=(i+j)%9,e=t+DY[k]*YR;L.push({k:DL[k],y:DY[k],a:t,b:e});t=e}
-const now=Date.now(),cur=L.find(x=>now>=x.a&&now<x.b),ant=[];
+const cur=L.find(x=>now>=x.a&&now<x.b),ant=[];
 if(cur){let s=cur.a,st=DL.indexOf(cur.k);for(let j=0;j<9;j++){const k=(st+j)%9,e=s+cur.y*DY[k]/120*YR;ant.push({k:DL[k],a:s,b:e});s=e}}
 return{L,cur,ant:ant.find(x=>now>=x.a&&now<x.b),first:fr}}
 const POS=[[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1],[0,0]];
@@ -328,7 +287,24 @@ $("ch").addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){const g=e.
 $("b1").onclick=()=>{DV=1;draw()};$("b9").onclick=()=>{DV=9;draw()};draw();
 $("ds").addEventListener("click",e=>{const b=e.target.closest("button.tg");if(!b)return;const o=b.getAttribute("aria-expanded")!="true";b.setAttribute("aria-expanded",o);$(b.getAttribute("aria-controls")).hidden=!o;b.closest("tr").classList.toggle("open",o)});
 (()=>{let l="",t="";for(let i=0;i<12;i++){const a=i*Math.PI/6,b=a+Math.PI/12;l+=`<line x1="${(150*Math.cos(a)).toFixed(1)}" y1="${(150*Math.sin(a)).toFixed(1)}" x2="${(195*Math.cos(a)).toFixed(1)}" y2="${(195*Math.sin(a)).toFixed(1)}"/>`;t+=`<text x="${(172*Math.cos(b)).toFixed(1)}" y="${(172*Math.sin(b)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="24" style="fill:#bfe3f5">${ZS[i]}</text>`}
-$("wh").innerHTML=`<svg viewBox="-200 -200 400 400"><g fill="none" stroke="#7fc4e0" stroke-width="1.2"><circle r="195"/><circle r="150"/><circle r="70"/>${l}</g>${t}</svg>`})();
+const rays=Array.from({length:24},(_,i)=>
+  `<path transform="rotate(${15*i})" d="M-6 -51 Q-3 -68 0 -${i%2?79:93} Q3 -68 6 -51Z"/>`).join("");
+$("wh").innerHTML=`<svg viewBox="-208 -208 416 416">
+<defs>
+  <radialGradient id="sunlight" cx=".35" cy=".28" r=".78"><stop stop-color="#fffbd6"/><stop offset=".5" stop-color="#ffcf68"/><stop offset="1" stop-color="#ff7959"/></radialGradient>
+  <radialGradient id="aura"><stop stop-color="#ffa653" stop-opacity=".64"/><stop offset="1" stop-color="#f34098" stop-opacity="0"/></radialGradient>
+</defs>
+<circle r="195" fill="#110d3e" fill-opacity=".42"/>
+<g fill="none" stroke="#c2b0ff" stroke-opacity=".68">
+  <circle r="201" stroke-dasharray="1 5"/><circle r="195"/><circle r="150"/>${l}
+  <circle r="143" stroke-dasharray="1 4"/><circle r="126"/><circle r="102" stroke-dasharray="4 5"/>
+</g>${t}
+<circle r="136" fill="url(#aura)"/>
+<g class="sun-rays" fill="#ffd184">${rays}</g>
+<circle r="47" fill="url(#sunlight)" stroke="#ffeab1" stroke-width="2"/>
+<g class="orbit"><circle cx="126" r="9" fill="#84fff0"/><circle cx="-126" r="5" fill="#ffa1d8"/></g>
+<g class="orbit inner"><circle cy="-102" r="6" fill="#dfb4ff"/></g>
+</svg>`})();
 const esc=s=>String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
 const dg=(k,s)=>EX[k]===s?"exalted":DB[k]===s?"debilitated":(OW[k]||[]).includes(s)?"in own sign":"";
 const dm=p=>`${Math.floor(p.l%30)}°${String(Math.floor(p.l%1*60)).padStart(2,"0")}′`;
@@ -341,7 +317,9 @@ for(const k in PM){const p=g[k];if(kd(p.h)&&(EX[k]==p.s||OW[k].includes(p.s)))o.
 if([1,2,4,7,8,12].includes(g.Ma.h))o.push(["Kuja dosha","Mars in house "+g.Ma.h+": traditionally advises care and compatibility in partnership."]);
 const a=[g.Su,g.Mo,g.Ma,g.Me,g.Ju,g.Ve,g.Sa].map(p=>nm(p.l-g.Ra.l));
 if(a.every(x=>x<180)||a.every(x=>x>=180))o.push(["Kala Sarpa pattern","All seven planets lie on one side of the Rahu–Ketu axis: intense, karmic life themes."]);
-if(g.Mo.l&&(g.Sa.s==g.Mo.s||(g.Sa.s-g.Mo.s+12)%12==1||(g.Mo.s-g.Sa.s+12)%12==1))o.push(["Sade Sati-type Saturn–Moon link at birth","Saturn on or beside the Moon: a serious, resilient emotional nature."]);
+if([0,1,11].includes((g.Sa.s-g.Mo.s+12)%12))o.push(["Sade Sati-type Saturn–Moon link at birth","Saturn on or beside the Moon: a serious, resilient emotional nature."]);
+if(g.Ju.s===g.Ra.s||g.Ju.s===g.Ke.s)o.push(["Guru Chandal pattern","Jupiter shares a sign with Rahu or Ketu."]);
+if([g.Su.s,g.Mo.s].some(s=>s===g.Ra.s||s===g.Ke.s))o.push(["Grahan pattern","The Sun or Moon shares a sign with a lunar node."]);
 return o.length?o:[["No major classical yoga flagged","The chart’s strength lies in its individual placements below."]]}
 function reading(c){const g=c.g,ll=SIGL[c.ls],lp=g[ll],o=[];
 o.push(`<div class="c"><b>Lagna: ${SG[c.ls]}</b><br>You come across as ${LAG[c.ls]}. Lagna lord ${PN[ll]} sits in house ${lp.h} (${SG[lp.s]}), so your life direction leans toward ${HT[lp.h-1]}.</div>`);
@@ -381,7 +359,8 @@ $("yg").innerHTML=yogas(c).map(([a,b])=>`<div class="c"><b>${a}</b><br>${b}</div
 $("rd").innerHTML=reading(c);$("out").style.display="block";
 c.aiChart=aiChartData(c,D);
 resetAIReading();
-$("out").scrollIntoView({behavior:"smooth",block:"start"})}
+chartReady();
+location.hash=afterChart;}
 $("f").addEventListener("submit",e=>{e.preventDefault();$("er").textContent="";
 try{const[y,m,d]=$("dt").value.split("-").map(Number),[H,M]=$("tm").value.split(":").map(Number);
 const c=calc(y,m,d,H,M,+$("tz").value,+$("la").value,+$("lo").value);
@@ -401,6 +380,7 @@ $("aib").onclick=async()=>{
   const request=new AbortController();
   aiRequest=request;
   const language=document.documentElement.lang;
+  reportLanguage=null;
   $("aib").disabled=true;
   $("air").hidden=true;
   $("ai-status").textContent="Reading your chart…";
@@ -422,7 +402,7 @@ $("aib").onclick=async()=>{
       throw new Error(messages[response.status] || "The AI reading could not be generated right now. Try again in a moment.");
     }
     reportLanguage=language;
-    $("air").textContent=result.reading;
+    renderDashboard(result,language);
     $("air").lang=language;
     $("air").hidden=language!==document.documentElement.lang;
     $("ai-status").textContent="";
@@ -438,6 +418,85 @@ $("aib").onclick=async()=>{
 };
 
 const telugu = {
+  "Scan the QR code with your camera or tap below to follow us on Instagram.":"ఇన్‌స్టాగ్రామ్‌లో మమ్మల్ని ఫాలో అవ్వడానికి కెమెరాతో QR కోడ్‌ను స్కాన్ చేయండి లేదా కింది బటన్‌ను నొక్కండి.",
+  "Follow on Instagram":"ఇన్‌స్టాగ్రామ్‌లో ఫాలో అవ్వండి",
+  "Send a message":"సందేశం పంపండి",
+  "Sky at sunrise":"సూర్యోదయ సమయంలో గ్రహాలు","Focus for the day":"ఈ రోజు దృష్టి పెట్టాల్సిన అంశాలు",
+  "Each reflection uses the Moon’s position counted from a planet in your birth chart. H means house.":"జన్మ గ్రహం నుండి గోచార చంద్రుడు ఉన్న భావాన్ని బట్టి ఈ సూచనలు ఇచ్చాం. H అంటే భావం.",
+  "Moon from natal":"గోచార చంద్రునికి ఆధారమైన జన్మ గ్రహం","Career":"వృత్తి","Relationships":"సంబంధాలు",
+  "Money habits":"ఖర్చు అలవాట్లు","Study and communication":"విద్య, సంభాషణ","Home and family":"ఇల్లు, కుటుంబం","Personal growth":"వ్యక్తిగత వికాసం",
+  "Send a short progress note and ask for a specific decision.":"పని పురోగతిని సంక్షిప్తంగా తెలిపి అవసరమైన నిర్ణయం అడగండి.",
+  "Find a colleague who can help unblock a shared task.":"ఉమ్మడి పనిలో అడ్డంకిని తొలగించడానికి సహోద్యోగి సహాయం కోరండి.",
+  "Check the details of an unfinished assignment before starting another.":"కొత్త పని మొదలుపెట్టే ముందు పెండింగ్ పనిని పరిశీలించండి.",
+  "Make time for an unhurried conversation.":"తొందర లేకుండా మాట్లాడడానికి సమయం కేటాయించండి.",
+  "Ask what kind of support your partner would welcome.":"మీ భాగస్వామికి ఎలాంటి సహాయం కావాలో అడగండి.",
+  "Pause before reading too much into a brief reply.":"చిన్న సమాధానానికి ఎక్కువ అర్థాలు ఆపాదించే ముందు ఆలోచించండి.",
+  "Write down one goal you want your spending to reflect.":"మీ ఖర్చులకు సంబంధించిన ఒక లక్ష్యాన్ని రాయండి.",
+  "Talk through expectations around a shared expense.":"ఉమ్మడి ఖర్చు గురించి స్పష్టంగా మాట్లాడండి.",
+  "Review recurring purchases and note which ones you still use.":"తరచుగా కొనే వాటిలో ఇప్పటికీ ఉపయోగించే వాటిని గుర్తించండి.",
+  "Explain a new idea in your own words.":"కొత్త ఆలోచనను మీ మాటల్లో వివరించండి.",
+  "Compare notes with someone who sees the problem differently.":"సమస్యను వేరే కోణంలో చూసే వ్యక్తితో చర్చించండి.",
+  "Read a draft twice before sending it.":"పంపే ముందు సందేశాన్ని రెండుసార్లు చదవండి.",
+  "Make space for a family activity you enjoy.":"కుటుంబంతో ఇష్టమైన పనికి సమయం కేటాయించండి.",
+  "Invite someone at home to share a responsibility.":"ఇంటి బాధ్యతను పంచుకోమని ఒకరిని అడగండి.",
+  "Give yourself a quiet moment before a difficult conversation.":"కష్టమైన సంభాషణకు ముందు కాసేపు ప్రశాంతంగా ఉండండి.",
+  "Choose one habit you can repeat tomorrow.":"రేపు కూడా కొనసాగించగల ఒక అలవాటును ఎంచుకోండి.",
+  "Ask a trusted friend for feedback on a recent effort.":"ఇటీవలి ప్రయత్నంపై నమ్మకమైన మిత్రుని అభిప్రాయం అడగండి.",
+  "Simplify a routine that has become hard to maintain.":"కొనసాగించడం కష్టమైన దినచర్యను సులభం చేసుకోండి.",
+  "Planetary periods":"గ్రహ దశలు","Subperiod ends (UTC)":"అంతర్దశ ముగింపు (UTC)",
+  "Sun and Moon":"సూర్య చంద్రులు","Moon sign":"చంద్ర రాశి","Paksha":"పక్షం","Moon illumination":"చంద్రుని ప్రకాశిత భాగం",
+  "At sunrise and next change":"సూర్యోదయ స్థితి, తదుపరి మార్పు","Until":"ముగింపు","Next":"తదుపరి",
+  "1d means the following local day. Transition times are approximate.":"1d అంటే మరుసటి రోజు. మార్పు సమయాలు సుమారు అంచనాలు.",
+  "Traditional daylight periods":"పగటి కాలాలు","Rahu Kalam":"రాహు కాలం","Yamaganda":"యమగండం","Gulika Kalam":"గుళిక కాలం",
+  "These windows divide the daylight hours into eight parts. Their order depends on the weekday.":"పగటి సమయాన్ని ఎనిమిది భాగాలుగా విభజించి వారాన్ని బట్టి ఈ కాలాలను నిర్ణయిస్తారు.",
+  "Choose a date and city or complete the coordinates and UTC offset.":"తేదీ, నగరం ఎంచుకోండి లేదా అక్షాంశం, రేఖాంశం, UTC తేడా నమోదు చేయండి.",
+  "Home":"ముఖపుట","Menu":"మెనూ","Vedic astrology":"వేద జ్యోతిష్యం","Discover your birth chart":"మీ జన్మ జాతకాన్ని తెలుసుకోండి",
+  "Start with your birth date, time and place. Use one chart for your readings, daily horoscope and Kundali matching.":"మీ జనన తేదీ, సమయం, ప్రదేశం నమోదు చేయండి. అదే జాతకంతో ఫలితాలు, దిన ఫలాలు, జాతక సరిపోలిక చూడండి.",
+  "Explore AstroAnimez":"సేవలు","Create my chart":"నా జాతకం రూపొందించండి","View my chart":"నా జాతకం చూడండి",
+  "Check sunrise, tithi and nakshatra for any date.":"సూర్యోదయం, తిథి, నక్షత్రం చూడండి.",
+  "See how today’s Sun and Moon relate to your chart.":"మీ జాతకంలో నేటి సూర్య చంద్రుల ప్రభావం చూడండి.",
+  "Compare two birth charts across eight factors.":"ఎనిమిది అంశాలతో రెండు జాతకాలను పోల్చండి.",
+  "Explore planetary combinations in your chart.":"మీ జాతకంలోని గ్రహ కలయికలు తెలుసుకోండి.",
+  "Enter the local time and place of birth. Choose a city from the list to fill in its coordinates.":"పుట్టిన ప్రదేశం, స్థానిక సమయం నమోదు చేయండి. అక్షాంశం, రేఖాంశం కోసం జాబితా నుండి నగరాన్ని ఎంచుకోండి.",
+  "First, create your birth chart. We’ll bring you back here when it’s ready.":"ముందుగా మీ జాతకాన్ని రూపొందించండి. ఆ తర్వాత ఈ పేజీ కనిపిస్తుంది.",
+  "Edit birth details":"జనన వివరాలు సవరించండి","Change date or location":"తేదీ లేదా ప్రదేశం మార్చండి","Your birth chart":"మీ జన్మ జాతకం","Overview":"సారాంశం","Graha positions":"గ్రహ స్థానాలు","Chart sections":"జాతక విభాగాలు",
+
+  "Vishkambha":"విష్కంభ","Priti":"ప్రీతి","Ayushman":"ఆయుష్మాన్","Saubhagya":"సౌభాగ్య","Shobhana":"శోభన",
+  "Atiganda":"అతిగండ","Sukarma":"సుకర్మ","Dhriti":"ధృతి","Shula":"శూల","Ganda":"గండ","Vriddhi":"వృద్ధి",
+  "Dhruva":"ధ్రువ","Vyaghata":"వ్యాఘాత","Harshana":"హర్షణ","Vajra":"వజ్ర","Siddhi":"సిద్ధి",
+  "Vyatipata":"వ్యతీపాత","Variyana":"వరీయాన్","Parigha":"పరిఘ","Shiva":"శివ","Siddha":"సిద్ధ","Sadhya":"సాధ్య",
+  "Shubha":"శుభ","Brahma":"బ్రహ్మ","Indra":"ఇంద్ర","Vaidhriti":"వైధృతి",
+  "Kimstughna":"కింస్తుఘ్న","Shakuni":"శకుని","Chatushpada":"చతుష్పాద","Naga":"నాగ","Bava":"బవ",
+  "Balava":"బాలవ","Kaulava":"కౌలవ","Taitila":"తైతిల","Garaja":"గరజ","Vanija":"వణిజ","Vishti":"విష్టి",
+  "Daily Panchang":"రోజువారీ పంచాంగం","Daily horoscope":"దిన ఫలాలు","Kundali matching":"జాతక సరిపోలిక",
+  "Today":"ఈ రోజు","Date":"తేదీ","Location":"ప్రదేశం","Sunrise":"సూర్యోదయం","Sunset":"సూర్యాస్తమయం",
+  "Yoga":"యోగం","Karana":"కరణం","Your chart":"మీ జాతకం","Bride":"వధువు","Groom":"వరుడు",
+  "Partner’s birth details":"భాగస్వామి జనన వివరాలు","Compare charts":"జాతకాలను పోల్చండి",
+  "Ashtakoota":"అష్టకూటం","Varna":"వర్ణం","Vashya":"వశ్యం","Tara":"తార","Yoni":"యోని","Graha Maitri":"గ్రహ మైత్రి","Gana":"గణం","Bhakoot":"భకూటం","Nadi":"నాడి",
+  "Generate your birth chart above to compare two charts.":"రెండు జాతకాలను పోల్చడానికి పైన మీ జాతకాన్ని రూపొందించండి.",
+  "Generate your birth chart above to see your patterns.":"యోగాలు, దోషాలు చూడటానికి పైన మీ జాతకాన్ని రూపొందించండి.",
+  "Generate your birth chart above for a personal reading.":"మీ దిన ఫలాల కోసం పైన మీ జాతకాన్ని రూపొందించండి.",
+  "Adjust the UTC offset for daylight saving if needed.":"అవసరమైతే డేలైట్ సేవింగ్ ప్రకారం UTC తేడాను సవరించండి.",
+  "Approximate values at local sunrise. Times use the selected UTC offset.":"స్థానిక సూర్యోదయానికి సుమారు విలువలు. సమయాలు ఎంచుకున్న UTC తేడా ప్రకారం ఉంటాయి.",
+  "No sunrise found for this location and date.":"ఈ ప్రాంతంలో ఈ తేదీన సూర్యోదయం కనబడలేదు.",
+  "A reflection for the Panchang date and location above.":"పై పంచాంగంలోని తేదీ, ప్రదేశం ఆధారంగా దిన ఫలాలు.",
+  "Traditional Moon-based score without exceptions. Use it for reflection alongside your own judgment.":"మినహాయింపులు లెక్కించకుండా చంద్రుని ఆధారంగా సంప్రదాయ మూల్యాంకనం. మీ స్వంత విచక్షణతో పరిశీలించండి.",
+  "Birth Moon sign":"జన్మ రాశి","Transit Moon":"గోచార చంద్రుడు","Transit Sun":"గోచార సూర్యుడు",
+  "Moon from birth Moon":"జన్మ చంద్రుని నుండి చంద్రుడు","Sun from ascendant":"లగ్నం నుండి సూర్యుడు",
+  "Set one priority before you start the day.":"రోజు మొదలయ్యే ముందు ఒక ముఖ్యమైన పని ఎంచుకోండి.",
+  "Choose your words carefully in a family conversation.":"కుటుంబంతో ఆచితూచి మాట్లాడండి.",
+  "Send a message you have been putting off.":"వాయిదా వేస్తున్న సందేశాన్ని పంపండి.",
+  "Make a quiet space for rest at home.":"ఇంట్లో ప్రశాంతంగా విశ్రాంతి తీసుకోండి.",
+  "Give a creative idea twenty minutes.":"సృజనాత్మక ఆలోచనకు ఇరవై నిమిషాలు కేటాయించండి.",
+  "Finish one small task before taking on another.":"మరో పని మొదలుపెట్టే ముందు ఒక చిన్న పని పూర్తి చేయండి.",
+  "Ask a partner what would help them today.":"మీ భాగస్వామికి ఈ రోజు ఏ సహాయం కావాలో అడగండి.",
+  "Revisit a shared commitment and clarify expectations.":"ఉమ్మడి బాధ్యతల గురించి స్పష్టంగా మాట్లాడండి.",
+  "Explore a new subject or speak with a teacher.":"కొత్త విషయం నేర్చుకోండి లేదా గురువుతో మాట్లాడండి.",
+  "Share a clear update on your work.":"మీ పని పురోగతి గురించి స్పష్టంగా చెప్పండి.",
+  "Reconnect with a friend who shares your interests.":"మీ అభిరుచులు పంచుకునే మిత్రునితో మాట్లాడండి.",
+  "Protect a little time for quiet reflection.":"ప్రశాంతంగా ఆలోచించడానికి కొంత సమయం కేటాయించండి.",
+  "Guru Chandal pattern":"గురు చండాల యోగం","Jupiter shares a sign with Rahu or Ketu.":"గురువు రాహువు లేదా కేతువుతో ఒకే రాశిలో ఉన్నారు.",
+  "Grahan pattern":"గ్రహణ యోగం","The Sun or Moon shares a sign with a lunar node.":"రవి లేదా చంద్రుడు రాహువు లేదా కేతువుతో ఒకే రాశిలో ఉన్నారు.",
   "Shani Sade Sati": "ఏలినాటి శని",
   "Approximate Saturn transit dates in UTC, from birth to age 100. Retrograde returns appear as separate rows.": "జననం నుంచి 100 ఏళ్ల వయస్సు వరకు శని గోచార అంచనా తేదీలు (UTC). వక్రగతిలో శని తిరిగి ప్రవేశించే కాలాలను వేర్వేరు వరుసల్లో చూపిస్తున్నాం.",
   "Birth Moon sign": "జన్మ చంద్ర రాశి",
@@ -451,8 +510,8 @@ const telugu = {
   "Upcoming": "రాబోయేవి",
   "No Sade Sati periods in this window.": "ఈ కాలపరిమితిలో ఏలినాటి శని దశలు లేవు.",
 
-  "Basic AI reading": "ప్రాథమిక AI జాతక విశ్లేషణ",
-  "Get a short overview based on your calculated chart.": "మీ జన్మకుండలి ఆధారంగా సంక్షిప్త విశ్లేషణ పొందండి.",
+  "AI dashboard": "AI డ్యాష్‌బోర్డ్",
+  "Get a reading and scores out of 10 for career, marriage, wealth, education, family and personal growth.": "వృత్తి, వివాహం, సంపద, విద్య, కుటుంబం, వ్యక్తిగత వికాసం గురించి విశ్లేషణతో పాటు పదికి స్కోర్లు పొందండి.",
   "Get AI reading": "AI విశ్లేషణ పొందండి",
   "For a deeper reading and personalised remedies, contact AstroAnimez.": "విస్తృత జాతక విశ్లేషణ, మీకు తగిన పరిహారాల కోసం ఆస్ట్రోఅనిమెజ్‌ను సంప్రదించండి.",
   "Contact us": "మమ్మల్ని సంప్రదించండి",
@@ -908,19 +967,7 @@ $("lang").onclick = () => {
   updateLanguage();
 };
 
-function showPage(focus = false) {
-  const contact = location.hash === "#contact";
-  $("chart-page").hidden = contact;
-  $("contact").hidden = !contact;
-  for (const id of ["chart-link", "contact-link"]) {
-    const link = $(id);
-    if ((id === "contact-link") === contact) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
-  }
-  if (contact && focus) $("contact-title").focus();
-}
-window.addEventListener("hashchange", () => showPage(true));
-showPage();
+
 
 $("contact-form").addEventListener("submit", async event => {
   event.preventDefault();
@@ -952,5 +999,8 @@ $("contact-form").addEventListener("submit", async event => {
   }
 });
 </script>
+<script src="dashboard.js"></script>
+<script src="daily.js"></script>
+<script src="navigation.js"></script>
 <script type="module" src="/sign-out.js"></script>
 </body></html>
